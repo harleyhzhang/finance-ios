@@ -29,14 +29,14 @@ node Tools/finance.ts simulator ~/finance/snapshot.json
 
 ## Layout
 
-| Path | What |
-| --- | --- |
-| `Finance/` | SwiftUI app: dashboard, chart, validation, Keychain, encrypted refresh, cache |
-| `convex/` | Encrypted snapshot storage and the authenticated read endpoint |
-| `Tools/` | `finance.ts` CLI (import, encrypt, publish, provision), verification script |
-| `Config/` | Build settings; your `Local.xcconfig` overrides go here |
-| `examples/` | Synthetic CSVs |
-| `Tests/`, `FinanceTests/` | Node and native tests |
+| Path                      | What                                                                          |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `Finance/`                | SwiftUI app: dashboard, chart, validation, Keychain, encrypted refresh, cache |
+| `convex/`                 | Encrypted snapshot storage and the authenticated read endpoint                |
+| `Tools/`                  | `finance.ts` CLI (import, encrypt, publish, provision), verification script   |
+| `Config/`                 | Build settings; your `Local.xcconfig` overrides go here                       |
+| `examples/`               | Synthetic CSVs                                                                |
+| `Tests/`, `FinanceTests/` | Node and native tests                                                         |
 
 ## Verify
 
