@@ -23,7 +23,7 @@ export type History = {
   currency: string;
   source: string;
 };
-export type HistoryChunkRef = { month: string; digest: string };
+type HistoryChunkRef = { month: string; digest: string };
 export type Snapshot = {
   schemaVersion: 2;
   /** Present on chunked heads: history lives in sealed monthly chunks. */
@@ -176,7 +176,7 @@ export function decrypt(envelope: string, key: Buffer): Snapshot {
  * so an unchanged month always seals to the same bytes and digest: a publish
  * uploads only months that changed, never the whole growing history again. */
 export type SealedChunk = { month: string; digest: string; envelope: string };
-export function sealChunk(
+function sealChunk(
   month: string,
   points: History[],
   key: Buffer,
@@ -206,7 +206,7 @@ export function sealChunk(
     }),
   };
 }
-export function openChunk(chunk: SealedChunk, key: Buffer): History[] {
+function openChunk(chunk: SealedChunk, key: Buffer): History[] {
   const e = JSON.parse(chunk.envelope);
   const b = Buffer.from(e.combined, "base64");
   if (createHash("sha256").update(b).digest("hex") !== chunk.digest)
