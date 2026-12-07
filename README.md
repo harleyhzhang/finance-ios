@@ -41,10 +41,11 @@ node Tools/finance.ts simulator ~/finance/snapshot.json
 ## Verify
 
 ```sh
-npm run verify   # typecheck, Node tests, native tests, Release build, private-file check
+npm run setup    # once: run verify as the pre-push hook
+npm run verify   # typecheck, tests, format, dead code, audit, native tests, Release build, private-file check
 ```
 
-CI runs only when manually dispatched.
+Checks run locally. It boots its own simulator when none is running and shuts it down afterwards. Hosted CI only scans for secrets.
 
 ## License
 
